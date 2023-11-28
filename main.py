@@ -1,6 +1,7 @@
 # 파칭코 시뮬레이터
 import random as rd
 
+tama_stack = 0
 
 def firstatari(denominator):
     roll_count = 0  # 첫 당첨까지 회전 수 카운터
@@ -75,8 +76,8 @@ def afteratari_gundam_seed():
             dedama += 1500
             rush_atari = rushraffle(10000, 84)
         else:
-            print("2R + ST 120")
-            dedama += 300
+            print("10R + ST 120")
+            dedama += 1500
             rush_atari = rushraffle(120, 84)
     return dedama
 
@@ -211,59 +212,44 @@ def rushraffle(count, denominator):
 def select_dai(simuldai, tama_count):
     if simuldai == 1:
         dedama = afteratari_rezero_onigakari()
-        print(f"\n출옥수: {dedama}\n"
-              # f"4엔 파칭코: {dedama * 4}엔\n"
-              # f"1엔 파칭코: {dedama}엔\n"
-              # f"0.25엔 파칭코: {dedama / 4}엔\n"
-              f"수지: \n"
-              f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
-              f"1엔 파칭코: {(dedama - tama_count)}엔\n"
-              f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
+        print_dedama(dedama, tama_count)
+        return dedama
     elif simuldai == 2:
         dedama = afteratari_gundam_seed()
-        print(f"\n출옥수: {dedama}\n"
-              f"수지: \n"
-              f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
-              f"1엔 파칭코: {(dedama - tama_count)}엔\n"
-              f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
+        print_dedama(dedama, tama_count)
+        return dedama
     elif simuldai == 3:
         dedama = afteratari_eva()
-        print(f"\n출옥수: {dedama}\n"
-              f"수지: \n"
-              f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
-              f"1엔 파칭코: {(dedama - tama_count)}엔\n"
-              f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
+        print_dedama(dedama, tama_count)
+        return dedama
     elif simuldai == 4:
         dedama = afteratari_hana()
-        print(f"\n출옥수: {dedama}\n"
-              f"수지: \n"
-              f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
-              f"1엔 파칭코: {(dedama - tama_count)}엔\n"
-              f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
+        print_dedama(dedama, tama_count)
+        return dedama
     elif simuldai == 5:
         dedama = afteratari_gifu()
-        print(f"\n출옥수: {dedama}\n"
-              f"수지: \n"
-              f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
-              f"1엔 파칭코: {(dedama - tama_count)}엔\n"
-              f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
+        print_dedama(dedama, tama_count)
+        return dedama
     elif simuldai == 6:
         dedama = afteratari_rezero_2ndseason()
-        print(f"\n출옥수: {dedama}\n"
-              f"수지: \n"
-              f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
-              f"1엔 파칭코: {(dedama - tama_count)}엔\n"
-              f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
+        print_dedama(dedama, tama_count)
+        return dedama
 
-
-def print_dedama(tama_count, roll_count):
+def print_first_dedama(tama_count, roll_count):
     print(f'첫당첨까지 {tama_count}발 쏘았습니다\n'
           f'회전수: {roll_count}\n'
           f'사용금액\n'
-          f'4엔 파칭코: {tama_count * 4}엔\n'
-          f'0.25엔 파칭코: {tama_count / 4}엔\n'
-          f'1엔 파칭코: {tama_count}엔\n')
+          f'4엔 파칭코: {-tama_count * 4}엔\n'
+          f'0.25엔 파칭코: {-tama_count / 4}엔\n'
+          f'1엔 파칭코: {-tama_count}엔\n')
 
+
+def print_dedama(dedama, tama_count):
+    print(f"\n출옥수: {dedama}\n\n"
+          f"수지: \n"
+          f"4엔 파칭코: {(dedama - tama_count) * 4}엔\n"
+          f"1엔 파칭코: {(dedama - tama_count)}엔\n"
+          f"0.25엔 파칭코: {(dedama - tama_count) / 4}엔\n")
 
 
 print("★★★★★★★★★★★★★★★★★★★★★★★★★\n"
@@ -272,11 +258,13 @@ print("★★★★★★★★★★★★★★★★★★★★★★★★�
 percent = int(input("확률을 입력해주세요(예: 1/319의 경우 319): "))
 # numerator = 분자, denominator = 분모
 # numerator, denominator = percent.split("/")
-tama_count, roll_count = firstatari(percent)
-print_dedama(tama_count, roll_count)
-yesno = input("첫 당첨 이후 시뮬레이션을 하시겠습니까? (Y/N): ")
-if yesno == 'n' or yesno == 'N':
-    exit()
+##############첫당첨 시뮬레이션만 돌릴때#################
+# tama_count, roll_count = firstatari(percent)
+# print_first_dedama(tama_count, roll_count)
+# yesno = input("첫 당첨 이후 시뮬레이션을 하시겠습니까? (Y/N): ")
+# if yesno == 'n' or yesno == 'N':
+#     exit()
+#############################################
 
 simuldai = int(input("어떤 기종을 시뮬레이션 하시겠습니까?\n"
                      "1. P Re:ゼロから始める異世界生活 鬼がかりver.\n"
@@ -284,17 +272,32 @@ simuldai = int(input("어떤 기종을 시뮬레이션 하시겠습니까?\n"
                      "3. 新世紀エヴァンゲリオン〜未来への咆哮〜\n"
                      "4. e花の慶次 裂 一刀両断\n"
                      "5. e義風堂々!!〜兼続と慶次〜3\n"
-                     "6. e Re:ゼロから始める異世界生活 season2"
+                     "6. e Re:ゼロから始める異世界生活 season2\n"
                      "입력: "))
-select_dai(simuldai, tama_count)  # 첫 당첨 이후 시뮬레이션
 
-repeat = input("위 조건으로 반복 추첨 하겠습니까? (Y/N): ")
-if repeat == 'n' or repeat == 'N':
-    exit()
+# _ = select_dai(simuldai, tama_count)  # 첫 당첨 이후 시뮬레이션
+# repeat = input("위 조건으로 반복 추첨 하겠습니까? (Y/N): ")
+# if repeat == 'n' or repeat == 'N':
+#     exit()
 times = int(input("반복 횟수를 입력해주세요: "))
+times_left = 0
 for i in range(times):
     print("----------------------------------------------")
     tama_count, roll_count = firstatari(percent)
-    print_dedama(tama_count, roll_count)
-    select_dai(simuldai, tama_count)
-    input("다음 결과를 보려면 엔터를 눌러주세요.\n")
+    print_first_dedama(tama_count, roll_count)
+    dedama = select_dai(simuldai, tama_count)
+    tama_stack = tama_stack - tama_count + dedama
+    print(f"누적 수지: {tama_stack}발")
+    skip_indicator = input("다음 결과를 보려면 엔터를 눌러주세요.\n"
+                           "스킵하려면 's' 혹은 'S'를 입력해주세요.\n")
+    if skip_indicator == "s" or skip_indicator == 'S':
+        times_left = times - i
+        break
+if times_left != 0:
+    for i in range(times_left):
+        print("----------------------------------------------")
+        tama_count, roll_count = firstatari(percent)
+        print_first_dedama(tama_count, roll_count)
+        dedama = select_dai(simuldai, tama_count)
+        tama_stack = tama_stack - tama_count + dedama
+        print(f"누적 수지: {tama_stack}발")
