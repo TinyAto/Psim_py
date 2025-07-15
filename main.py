@@ -270,6 +270,67 @@ def afteratari_konosuba():
                     print("######잔보류 부활######")
     return dedama
 
+def afteratari_sympho199():
+    dedama = 0  # 출옥수 카운터
+    rush_atari = 0  # 러시 돌입 여부
+    st_roll = 1
+    lt_roll = 1
+    st_denominator = 1.8
+    lt_denominator = 1.2
+    st_ataricount = 0
+    joui_rush = False
+    gotorush_raffle = rd.random() # 첫 당첨 후 ST/확변 돌입 추첨
+    if gotorush_raffle < 0.005:
+        print("10R + LT + V STOCK")
+        dedama += 1500
+        joui_rush = True
+        rush_atari = True  # ST 추첨
+        print()
+    elif gotorush_raffle < 0.512:
+        print("3R + ST")
+        dedama += 900
+        rush_atari = rushraffle(st_roll, st_denominator)  # ST 추첨
+        print()
+    else:
+        print("3R")
+        dedama += 900
+        print()
+    while rush_atari:  # ST중 당첨시
+        if joui_rush == False and st_ataricount > 2:
+            joui_rush = True
+        if joui_rush:
+            rushatari = rd.random()
+            if rushatari < 0.15:
+                print("10R + V STOCK")
+                dedama += 1500
+                rush_atari = True  # LT 추첨
+            else:
+                print("10R + LT 1")
+                dedama += 1500
+                rush_atari = rushraffle(lt_roll, lt_denominator)  # LT 추첨
+        else:
+            rushatari = rd.random()  # ST 내부 추첨
+            if rushatari < 0.03:
+                print("10R + LT + V 스톡")
+                dedama += 1500
+                rush_atari = True
+                joui_rush = True
+                print()
+            elif rushatari <= 0.2:
+                print("10R + LT")
+                dedama += 1500
+                joui_rush = True
+                rush_atari = rushraffle(lt_roll, lt_denominator)
+            else:
+                print("10R + ST")
+                dedama += 1500
+                st_ataricount += 1
+                rush_atari = rushraffle(st_roll, st_denominator) if st_ataricount != 2 else rushraffle(lt_roll, lt_denominator)
+                print("LT 진입") if st_ataricount == 2 else 0
+        if dedama > 95000:
+            return dedama
+    return dedama
+
 def rushraffle(count, denominator):
     atari = 0
     for i in range(count):
@@ -310,6 +371,10 @@ def select_dai(simuldai, tama_count):
         dedama = afteratari_konosuba()
         print_dedama(dedama, tama_count)
         return dedama
+    elif simuldai == 8:
+        dedama = afteratari_sympho199()
+        print_dedama(dedama, tama_count)
+        return dedama
 
 
 def print_first_dedama(tama_count, roll_count):
@@ -334,7 +399,7 @@ print("★★★★★★★★★★★★★★★★★★★★★★★★�
       "★★★★★★★★★★★★★★★★★★★★★★★★★\n")
 denominator = float(input("확률을 입력해주세요(예: 1/319의 경우 319)\n"
                           "0을 입력할 경우 시뮬레이션 할 기종의 원래 확률을 가져옵니다: "))
-denominator_default = {1: 319.6, 2: 319.7, 3: 319.7, 4: 348.59, 5: 348.59, 6: 349.9, 7: 199.8}
+denominator_default = {1: 319.6, 2: 319.7, 3: 319.7, 4: 348.59, 5: 348.59, 6: 349.9, 7: 199.8, 8: 199.9}
 # numerator = 분자, denominator = 분모
 # numerator, denominator = percent.split("/")
 ##############첫당첨 시뮬레이션만 돌릴때#################
@@ -353,6 +418,7 @@ simuldai = int(input("어떤 기종을 시뮬레이션 하시겠습니까?\n"
                      "5. e義風堂々!!〜兼続と慶次〜3\n"
                      "6. e Re:ゼロから始める異世界生活 season2\n"
                      "7. Pこの素晴らしい世界に祝福を！199LT「このラッキートリガーに祝福を！」\n"
+                     "8. Pフィーバー戦姫絶唱シンフォギア4 199ver.\n"
                      "입력: "))
 
 # _ = select_dai(simuldai, tama_count)  # 첫 당첨 이후 시뮬레이션
